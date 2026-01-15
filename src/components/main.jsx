@@ -1,8 +1,10 @@
 import ReactDOM from 'react-dom/client';
+import React from 'react';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
-import Home from './Home';
-import Shop from './Shop';
-import Cart from './Cart';
+import Home from './Home.jsx';
+import Shop from './Shop.jsx';
+import Cart from './Cart.jsx';
+import '../styles/main.css';
 
 const router = createBrowserRouter([
   { path: '/', element: <Home /> },
