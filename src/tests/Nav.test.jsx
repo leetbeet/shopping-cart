@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { expect, describe, test } from 'vitest';
 import Nav from '../components/Nav';
 
 describe('Nav component', () => {

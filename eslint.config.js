@@ -26,5 +26,8 @@ export default defineConfig([
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
       'react/prop-types': 'off',
     },
+    env: {
+      'vitest/globals': true,
+    },
   },
 ]);
