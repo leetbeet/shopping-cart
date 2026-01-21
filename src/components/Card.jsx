@@ -26,6 +26,7 @@ export default function Card({ img, item, price }) {
               aria-label="Amount"
               value={value}
               className={styles.input}
+              onChange={(e) => setValue(e.target.value)}
             />
             <button
               type="button"
