@@ -2,10 +2,10 @@ import { useState } from 'react';
 import styles from '../styles/Card.module.css';
 
 export default function Card({ img, item, price }) {
-  const [value, setValue] = useState(0);
+  const [value, setValue] = useState(1);
 
   const add = () => setValue(value + 1);
-  const subtract = () => setValue(Math.max(0, value - 1));
+  const subtract = () => setValue(Math.max(1, value - 1));
 
   return (
     <div className={styles.card}>

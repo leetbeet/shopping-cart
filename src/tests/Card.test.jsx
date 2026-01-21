@@ -25,10 +25,10 @@ describe('Card component', () => {
     expect(img).toHaveAttribute('height', '250');
   });
 
-  test('initial input value is 0', () => {
+  test('initial input value is 1', () => {
     render(<Card {...props} />);
     const input = screen.getByLabelText(/Amount/i);
-    expect(input.value).toBe('0');
+    expect(input.value).toBe('1');
   });
 
   test('increments value when + button is clicked', () => {
@@ -36,9 +36,9 @@ describe('Card component', () => {
     const input = screen.getByLabelText(/Amount/i);
     const addBtn = screen.getByText('+');
     fireEvent.click(addBtn);
-    expect(input.value).toBe('1');
-    fireEvent.click(addBtn);
     expect(input.value).toBe('2');
+    fireEvent.click(addBtn);
+    expect(input.value).toBe('3');
   });
 
   test('decrements value when - button is clicked but not below 0', () => {
@@ -49,16 +49,16 @@ describe('Card component', () => {
 
     fireEvent.click(addBtn);
     fireEvent.click(addBtn);
+    expect(input.value).toBe('3');
+
+    fireEvent.click(subBtn);
     expect(input.value).toBe('2');
 
     fireEvent.click(subBtn);
     expect(input.value).toBe('1');
 
     fireEvent.click(subBtn);
-    expect(input.value).toBe('0');
-
-    fireEvent.click(subBtn);
-    expect(input.value).toBe('0'); // cannot go below 0
+    expect(input.value).toBe('1'); // cannot go below 1
   });
 
   test('renders the Add To Cart button', () => {
