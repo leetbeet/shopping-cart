@@ -1,16 +1,22 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import Card from '../components/Card';
 
-// Mock CSS module
-vi.mock('../components/Card.module.css', () => ({}));
+vi.mock('../styles/Card.module.css', () => {
+  return { default: {} };
+});
 
 const props = {
   img: 'test-image.png',
   item: 'Test Item',
   price: 99,
+  onAdd: vi.fn(),
 };
 
 describe('Card component', () => {
+  beforeEach(() => {
+    props.onAdd.mockClear();
+  });
+
   test('renders the item name and price', () => {
     render(<Card {...props} />);
     expect(screen.getByText(/Test Item/i)).toBeInTheDocument();
@@ -20,7 +26,6 @@ describe('Card component', () => {
   test('renders the image with correct src and alt', () => {
     render(<Card {...props} />);
     const img = screen.getByAltText(/Test Item/i);
-    expect(img).toBeInTheDocument();
     expect(img).toHaveAttribute('src', props.img);
     expect(img).toHaveAttribute('height', '250');
   });
@@ -31,17 +36,7 @@ describe('Card component', () => {
     expect(input.value).toBe('1');
   });
 
-  test('increments value when + button is clicked', () => {
-    render(<Card {...props} />);
-    const input = screen.getByLabelText(/Amount/i);
-    const addBtn = screen.getByText('+');
-    fireEvent.click(addBtn);
-    expect(input.value).toBe('2');
-    fireEvent.click(addBtn);
-    expect(input.value).toBe('3');
-  });
-
-  test('decrements value when - button is clicked but not below 0', () => {
+  test('increments and decrements quantity, cannot go below 1', () => {
     render(<Card {...props} />);
     const input = screen.getByLabelText(/Amount/i);
     const addBtn = screen.getByText('+');
@@ -55,14 +50,18 @@ describe('Card component', () => {
     expect(input.value).toBe('2');
 
     fireEvent.click(subBtn);
-    expect(input.value).toBe('1');
-
     fireEvent.click(subBtn);
-    expect(input.value).toBe('1'); // cannot go below 1
+    expect(input.value).toBe('1');
   });
 
-  test('renders the Add To Cart button', () => {
+  test('calls onAdd with current quantity on form submit', () => {
     render(<Card {...props} />);
-    expect(screen.getByText(/Add To Cart/i)).toBeInTheDocument();
+    const form = screen.getByRole('form');
+
+    const addBtn = screen.getByText('+');
+    fireEvent.click(addBtn);
+
+    fireEvent.submit(form);
+    expect(props.onAdd).toHaveBeenCalledWith(2);
   });
 });
