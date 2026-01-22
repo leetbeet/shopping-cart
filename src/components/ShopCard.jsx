@@ -13,7 +13,7 @@ export default function ShopCard({ img, item, price, onAdd }) {
       <div className={styles.content}>
         <div className={styles.info}>
           <h3 className={styles.item}>{item}</h3>
-          <p className={styles.price}>$ {price}</p>
+          <p className={styles.price}>$ {price.toFixed(2)}</p>
         </div>
         <form
           aria-label="add-to-cart-form"
