@@ -16,7 +16,7 @@ export default function CartCard({
 
   return (
     <div className={styles.card}>
-      <img src={img} alt={item} height={150}></img>
+      <img src={img} alt={item} height={150} className={styles.img}></img>
       <div className={styles.content}>
         <div className={styles.info}>
           <h3 className={styles.item}>{item}</h3>
@@ -28,14 +28,33 @@ export default function CartCard({
               +
             </button>
             <input
+              step="1"
               type="number"
               id="amount"
               aria-label="Amount"
               value={value}
               className={styles.input}
               onChange={(e) => {
-                setValue(Math.max(1, Number(e.target.value)));
+                const val = e.target.value;
+                const num = Math.max(1, Number(val || 1));
+                setValue(num);
                 onAdd(value);
+              }}
+              onKeyDown={(e) => {
+                // Allow navigation keys, backspace, delete, tab
+                if (
+                  e.key === 'Backspace' ||
+                  e.key === 'Delete' ||
+                  e.key === 'ArrowLeft' ||
+                  e.key === 'ArrowRight' ||
+                  e.key === 'Tab'
+                )
+                  return;
+
+                // Block anything that is not a digit
+                if (!/^\d$/.test(e.key)) {
+                  e.preventDefault();
+                }
               }}
             />
             <button onClick={subtract} className={styles.subtract}>

@@ -33,7 +33,27 @@ export default function ShopCard({ img, item, price, onAdd }) {
               aria-label="Amount"
               value={value}
               className={styles.input}
-              onChange={(e) => setValue(Math.max(1, Number(e.target.value)))}
+              onChange={(e) => {
+                const val = e.target.value;
+                const num = Math.max(1, Number(val || 1));
+                setValue(num);
+              }}
+              onKeyDown={(e) => {
+                // Allow navigation keys, backspace, delete, tab
+                if (
+                  e.key === 'Backspace' ||
+                  e.key === 'Delete' ||
+                  e.key === 'ArrowLeft' ||
+                  e.key === 'ArrowRight' ||
+                  e.key === 'Tab'
+                )
+                  return;
+
+                // Block anything that is not a digit
+                if (!/^\d$/.test(e.key)) {
+                  e.preventDefault();
+                }
+              }}
             />
             <button
               type="button"
