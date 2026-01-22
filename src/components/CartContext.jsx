@@ -18,8 +18,14 @@ export function CartProvider({ children }) {
     });
   };
 
+  const deleteItem = (item) => {
+    setCartItems((prevItems) =>
+      prevItems.filter((product) => product.item !== item)
+    );
+  };
+
   return (
-    <CartContext.Provider value={{ cartItems, addToCart }}>
+    <CartContext.Provider value={{ cartItems, addToCart, deleteItem }}>
       {children}
     </CartContext.Provider>
   );
