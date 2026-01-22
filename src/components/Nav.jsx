@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom';
+import { CartContext } from './CartContext';
+import { useContext } from 'react';
 import styles from '../styles/Nav.module.css';
 
 export default function Nav() {
+  const { cartItems } = useContext(CartContext);
   return (
     <nav className={styles.nav}>
       <div className={styles.first}>
@@ -14,7 +17,7 @@ export default function Nav() {
         </Link>
       </div>
       <Link to="/cart" className={styles.link}>
-        Cart
+        Cart ({cartItems.length})
       </Link>
     </nav>
   );

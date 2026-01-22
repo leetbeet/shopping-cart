@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import styles from '../styles/Card.module.css';
 
-export default function Card({ img, item, price }) {
+export default function Card({ img, item, price, onAdd }) {
   const [value, setValue] = useState(1);
 
   const add = () => setValue(value + 1);
@@ -15,7 +15,14 @@ export default function Card({ img, item, price }) {
           <h3 className={styles.item}>{item}</h3>
           <p className={styles.price}>$ {price}</p>
         </div>
-        <form className={styles.form}>
+        <form
+          aria-label="add-to-cart-form"
+          className={styles.form}
+          onSubmit={(e) => {
+            e.preventDefault();
+            onAdd(value);
+          }}
+        >
           <div className={styles.quantity}>
             <button type="button" onClick={add} className={styles.add}>
               +
@@ -26,7 +33,7 @@ export default function Card({ img, item, price }) {
               aria-label="Amount"
               value={value}
               className={styles.input}
-              onChange={(e) => setValue(e.target.value)}
+              onChange={(e) => setValue(Math.max(1, Number(e.target.value)))}
             />
             <button
               type="button"

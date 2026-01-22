@@ -1,6 +1,7 @@
 import Nav from './Nav';
 import Card from './Card';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
+import { CartContext } from './CartContext';
 import styles from '../styles/Shop.module.css';
 
 const useProductArr = () => {
@@ -27,6 +28,7 @@ const useProductArr = () => {
 };
 
 export default function Shop() {
+  const { addToCart } = useContext(CartContext);
   const { productArr, error, loading } = useProductArr();
 
   if (loading)
@@ -55,6 +57,9 @@ export default function Shop() {
             img={product.image}
             item={product.title}
             price={product.price}
+            onAdd={(quantity) =>
+              addToCart(product.image, product.title, product.price, quantity)
+            }
           />
         ))}
       </main>
