@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import styles from '../styles/Card.module.css';
+import styles from '../styles/ShopCard.module.css';
 
-export default function Card({ img, item, price, onAdd }) {
+export default function ShopCard({ img, item, price, onAdd }) {
   const [value, setValue] = useState(1);
 
   const add = () => setValue(value + 1);

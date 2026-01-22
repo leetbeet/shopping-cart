@@ -1,5 +1,5 @@
 import Nav from './Nav';
-import Card from './Card';
+import ShopCard from './ShopCard';
 import { useState, useEffect, useContext } from 'react';
 import { CartContext } from './CartContext';
 import styles from '../styles/Shop.module.css';
@@ -52,7 +52,7 @@ export default function Shop() {
       <Nav />
       <main className={styles.productList}>
         {productArr.map((product) => (
-          <Card
+          <ShopCard
             key={product.id}
             img={product.image}
             item={product.title}
