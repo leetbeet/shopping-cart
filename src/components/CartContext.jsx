@@ -7,14 +7,15 @@ export function CartProvider({ children }) {
 
   const addToCart = (img, item, price, quantity) => {
     setCartItems((prev) => {
-      const existingIndex = prev.findIndex((i) => i.item === item);
-      if (existingIndex !== -1) {
-        const updated = [...prev];
-        updated[existingIndex].quantity += quantity;
-        return updated;
-      } else {
-        return [...prev, { img, item, price, quantity }];
+      const existing = prev.find((i) => i.item === item);
+
+      if (existing) {
+        return prev.map((p) =>
+          p.item === item ? { ...p, quantity: p.quantity + quantity } : p
+        );
       }
+
+      return [...prev, { img, item, price, quantity }];
     });
   };
 
@@ -24,8 +25,20 @@ export function CartProvider({ children }) {
     );
   };
 
+  const updateQuantity = (item, quantity) => {
+    setCartItems((prev) =>
+      prev.map((product) =>
+        product.item === item
+          ? { ...product, quantity: Math.max(1, quantity) }
+          : product
+      )
+    );
+  };
+
   return (
-    <CartContext.Provider value={{ cartItems, addToCart, deleteItem }}>
+    <CartContext.Provider
+      value={{ cartItems, addToCart, deleteItem, updateQuantity }}
+    >
       {children}
     </CartContext.Provider>
   );
