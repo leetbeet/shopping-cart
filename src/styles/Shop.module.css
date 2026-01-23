@@ -5,6 +5,7 @@
   width: max-content;
   gap: 32px;
   margin: 32px auto;
+  padding: 0 16px;
 }
 
 .loading,
@@ -12,4 +13,16 @@
   display: flex;
   justify-content: center;
   margin-top: 128px;
+}
+
+@media (max-width: 1200px) {
+  .productList {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  .productList {
+    grid-template-columns: 1fr;
+  }
 }
