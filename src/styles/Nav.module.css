@@ -1,16 +1,16 @@
 .nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
   display: flex;
-  justify-content: space-between;
-  padding: 16px 64px;
+  gap: 32px;
+  justify-content: center;
   align-items: center;
+  padding: 16px 64px;
   background-color: rgb(246, 246, 246);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-}
-
-.first {
-  display: flex;
-  gap: 16px;
-  align-items: center;
+  box-sizing: border-box;
 }
 
 .link {
@@ -35,6 +35,30 @@
   width: 100%;
 }
 
+.linkContainer {
+  display: flex;
+  gap: 16px;
+}
+
 .header {
-  padding-right: 48px;
+  display: none;
+  font-size: 24px;
+}
+
+@media (min-width: 800px) {
+  .header {
+    display: block;
+  }
+}
+
+@media (max-width: 800px) {
+  .linkContainer {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .nav {
+    padding: 16px 0;
+    width: 100%;
+  }
 }

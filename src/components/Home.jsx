@@ -14,7 +14,7 @@ export default function Home() {
     <>
       <Nav />
       <main className={styles.main}>
-        <div>
+        <div className={styles.content}>
           <h2 className={styles.header}>Welcome to Tech Vault</h2>
           <p className={styles.desc}>
             Your one-stop shop for reliable monitors and high-performance
@@ -24,7 +24,7 @@ export default function Home() {
             Shop Now
           </button>
         </div>
-        <img src={drive} alt="wd gaming drive" height={600} />
+        <img src={drive} alt="wd gaming drive" height={500} />
       </main>
     </>
   );
