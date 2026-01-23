@@ -84,6 +84,11 @@
   background-color: #e6a6a1;
 }
 
+.add,
+.subtract {
+  color: black;
+}
+
 .cartBtn {
   border: none;
   padding: 4px 8px;

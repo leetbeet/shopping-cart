@@ -75,6 +75,11 @@
   background-color: #e6a6a1;
 }
 
+.add,
+.subtract {
+  color: black;
+}
+
 .svg {
   height: 26px;
   fill: white;
