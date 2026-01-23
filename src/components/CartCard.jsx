@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import styles from '../styles/CartCard.module.css';
 
 export default function CartCard({
@@ -9,10 +8,8 @@ export default function CartCard({
   onAdd,
   onDelete,
 }) {
-  const [value, setValue] = useState(quantity);
-
-  const add = () => setValue(value + 1);
-  const subtract = () => setValue(Math.max(1, value - 1));
+  const add = () => onAdd(quantity + 1);
+  const subtract = () => onAdd(Math.max(1, quantity - 1));
 
   return (
     <div className={styles.card}>
@@ -20,7 +17,7 @@ export default function CartCard({
       <div className={styles.content}>
         <div className={styles.info}>
           <h3 className={styles.item}>{item}</h3>
-          <p className={styles.price}>$ {(price * value).toFixed(2)}</p>
+          <p className={styles.price}>$ {(price * quantity).toFixed(2)}</p>
         </div>
         <div className={styles.btns}>
           <div className={styles.quantity}>
@@ -28,17 +25,14 @@ export default function CartCard({
               +
             </button>
             <input
-              step="1"
               type="number"
               id="amount"
               aria-label="Amount"
-              value={value}
+              value={quantity}
               className={styles.input}
               onChange={(e) => {
-                const val = e.target.value;
-                const num = Math.max(1, Number(val || 1));
-                setValue(num);
-                onAdd(value);
+                const n = Number(e.target.value);
+                if (Number.isInteger(n) && n >= 1) onAdd(n);
               }}
               onKeyDown={(e) => {
                 // Allow navigation keys, backspace, delete, tab
