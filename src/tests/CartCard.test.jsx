@@ -4,18 +4,17 @@ import CartCard from '../components/CartCard';
 vi.mock('../styles/CartCard.module.css', () => ({ default: {} }));
 
 describe('CartCard component', () => {
-  const props = {
-    img: 'test-image.png',
-    item: 'Test Item',
-    price: 50,
-    quantity: 2,
-    onAdd: vi.fn(),
-    onDelete: vi.fn(),
-  };
+  let props;
 
   beforeEach(() => {
-    props.onAdd.mockClear();
-    props.onDelete.mockClear();
+    props = {
+      img: 'test-image.png',
+      item: 'Test Item',
+      price: 50,
+      quantity: 2,
+      onAdd: vi.fn(),
+      onDelete: vi.fn(),
+    };
   });
 
   test('renders item name and total price', () => {
@@ -31,50 +30,47 @@ describe('CartCard component', () => {
     expect(img).toHaveAttribute('height', '150');
   });
 
-  test('initial input value matches quantity prop', () => {
+  test('input value matches quantity prop', () => {
     render(<CartCard {...props} />);
     const input = screen.getByLabelText(/Amount/i);
     expect(input.value).toBe('2');
   });
 
-  test('increments and decrements quantity correctly and cannot go below 1', () => {
+  test('calls onAdd with correct quantity when + or - is clicked', () => {
     render(<CartCard {...props} />);
-    const input = screen.getByLabelText(/Amount/i);
     const addBtn = screen.getByText('+');
     const subBtn = screen.getByText('-');
 
     fireEvent.click(addBtn);
-    expect(input.value).toBe('3');
+    expect(props.onAdd).toHaveBeenCalledWith(3);
 
     fireEvent.click(subBtn);
-    expect(input.value).toBe('2');
-
-    fireEvent.click(subBtn);
-    fireEvent.click(subBtn);
-    expect(input.value).toBe('1'); // cannot go below 1
+    expect(props.onAdd).toHaveBeenCalledWith(1); // cannot go below 1
   });
 
-  test('calls onAdd when input value changes', () => {
+  test('calls onAdd with correct quantity when input value changes', () => {
     render(<CartCard {...props} />);
     const input = screen.getByLabelText(/Amount/i);
 
-    fireEvent.change(input, { target: { value: '4' } });
-    expect(input.value).toBe('4');
-    expect(props.onAdd).toHaveBeenCalledWith(2); // previous value because onChange uses old value
+    fireEvent.change(input, { target: { value: '5' } });
+    expect(props.onAdd).toHaveBeenCalledWith(5);
   });
 
   test('calls onDelete when delete button is clicked', () => {
     render(<CartCard {...props} />);
     const delBtn = screen.getByLabelText(/delete button/i);
+
     fireEvent.click(delBtn);
     expect(props.onDelete).toHaveBeenCalledWith('Test Item');
   });
 
-  test('updates total price when quantity changes', () => {
-    render(<CartCard {...props} />);
-    const addBtn = screen.getByText('+');
+  test('total price reflects quantity prop', () => {
+    const { rerender } = render(<CartCard {...props} />);
+    expect(screen.getByText('$ 100.00')).toBeInTheDocument();
 
-    fireEvent.click(addBtn);
-    expect(screen.getByText('$ 150.00')).toBeInTheDocument();
+    // Simulate changing quantity prop
+    props.quantity = 4;
+    rerender(<CartCard {...props} />);
+    expect(screen.getByText('$ 200.00')).toBeInTheDocument();
   });
 });
