@@ -23,6 +23,7 @@
   gap: 12px;
   align-items: center;
   margin-top: 64px;
+  padding: 0 8px;
 }
 
 .checkout {
